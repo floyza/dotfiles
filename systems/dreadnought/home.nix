@@ -56,6 +56,7 @@ in
     ## resources
     # aseprite
     ### games
+    rusty-path-of-building
     retroarch-full
     obs-studio
     pcsx2
