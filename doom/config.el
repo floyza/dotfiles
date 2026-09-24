@@ -403,17 +403,17 @@ if no argument passed. you may need to revise inserted s-expression."
   (setq! gptel-model 'gpt-5.1)
   (setq! gptel-default-mode 'org-mode)
   (gptel-make-anthropic "Claude" :stream t :key gptel-api-key)
-  (setq! gptel-backend (gptel-make-openai "ChatGPT-new"
-                         :key 'gptel-api-key
-                         :stream t
-                         :models '((gpt-5.1
-                                    :description "The best model for coding and agentic tasks with configurable reasoning effort"
-                                    :capabilities (media tool-use json url)
-                                    :mime-types ("image/jpeg" "image/png" "image/gif" "image/webp")
-                                    :context-window 400
-                                    :input-cost 1.25
-                                    :output-cost 10
-                                    :cuttoff-date "2024-09"))))
+  ;; (setq! gptel-backend (gptel-make-openai "ChatGPT-new"
+  ;;                        :key 'gptel-api-key
+  ;;                        :stream t
+  ;;                        :models '((gpt-5.1
+  ;;                                   :description "The best model for coding and agentic tasks with configurable reasoning effort"
+  ;;                                   :capabilities (media tool-use json url)
+  ;;                                   :mime-types ("image/jpeg" "image/png" "image/gif" "image/webp")
+  ;;                                   :context-window 400
+  ;;                                   :input-cost 1.25
+  ;;                                   :output-cost 10
+  ;;                                   :cuttoff-date "2024-09"))))
   (setf (alist-get 'org-mode gptel-prompt-prefix-alist) "* ")
   (map! "C-:" #'gptel-abort)
   (defun gptel-send-shortened ()
@@ -421,6 +421,7 @@ if no argument passed. you may need to revise inserted s-expression."
     (let ((gptel--system-message (concat gptel--system-message "\nDo only what is told, without any additional description or explanation. Generate ONLY what is told.")))
       (gptel-send)))
   (map! :leader :desc "Send to gptel (shortened)" "o l S" #'gptel-send-shortened)
+  ;; (map! :map gptel-mode-map :n "" #'gptel-send-shortened)
   (advice-add #'gptel-request :around
               (lambda (func &optional prompt &rest args)
                 (if (and (null (plist-get args :position))

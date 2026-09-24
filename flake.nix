@@ -64,6 +64,8 @@
               };
               aseprite = self.callPackage ./packages/aseprite { };
               torzu = self.callPackage ./packages/torzu { };
+              claude-code = unstable.claude-code;
+              beets = unstable.beets;
             })
           ];
         in
@@ -81,7 +83,7 @@
 
               slippi.nixosModules.default
 
-              # ./modules/japanese
+              ./modules/japanese
               ./common/settings.nix
               ./common/configuration.nix
               {

@@ -57,7 +57,7 @@ in
     # aseprite
     ### games
     rusty-path-of-building
-    retroarch-full
+    # retroarch-full
     obs-studio
     pcsx2
     runelite
@@ -86,7 +86,6 @@ in
     mpc
     krita
     pinta
-    # torzu
   ];
 
   wayland.windowManager.sway.config = {

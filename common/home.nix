@@ -58,13 +58,16 @@ in
     linux-wifi-hotspot
 
     xdg-utils
+    keepassxc
 
     ### programming
-    codex
+    android-studio
+    claude-code
     gdb
     ## formatting
     shellcheck
     ### games
+    clonehero
     libstrangle
     steam-run
     (lutris.override { extraLibraries = pkgs: [ xorg.libXScrnSaver ]; })
@@ -325,6 +328,7 @@ in
     VST_PATH = "$HOME/.vst:$HOME/.nix-profile/lib/vst:/run/current-system/sw/lib/vst";
     VST3_PATH = "$HOME/.vst3:$HOME/.nix-profile/lib/vst3:/run/current-system/sw/lib/vst3";
     DOTNET_ROOT = "${pkgs.dotnet-sdk}/share/dotnet";
+    NIXPKGS_ALLOW_UNFREE = "1";
   };
 
   home.sessionPath = [

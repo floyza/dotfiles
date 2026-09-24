@@ -40,6 +40,7 @@
 
   virtualisation.libvirtd.enable = true;
   virtualisation.docker.enable = true;
+  virtualisation.docker.package = pkgs.docker_29; # why is my docker version weird?
   virtualisation.docker.storageDriver = "btrfs"; # NOTE: system specific?
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
@@ -77,6 +78,8 @@
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID94ckwO1qnrewCT8QBou/8x+Wj7IUg9x+1/qn25IhVz gavin@Acer-Nitro-5" # acer laptop
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPkz94VB3wSbpCOIvaQ1f9ElZtmkfwQUK2dLdNJ33REa gavin.downard@runbox.com" # hp 655 laptop
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOhZaKnC6FdEL2MBZoPVpXmH0VzIr3QzmASYlFH/EYe0 me@floyza.com"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPDx/aVrNg3oc/+UEAOi2D2dbBXQCwQCaVtUBspyuD5O gavin.downard@runbox.com" # cruiser
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKVplPXyGYql26uuJqfoHk9UoWEfnHkFQyx/OqBmnwHV me@floyza.com" # mini-schooner
   ];
 
   services.openssh.enable = true;
