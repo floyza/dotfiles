@@ -7,8 +7,8 @@
 
 {
   my.customData = {
-    primaryAudio = "alsa_output.usb-Cooler_Master_Technology_Inc._MH752_00000000-00.analog-stereo";
-    secondaryAudio = "alsa_output.pci-0000_0a_00.4.analog-stereo";
+    primaryAudio = "alsa_output.usb-C-Media_Electronics_Inc._USB_Audio_Device-00.analog-stereo";
+    secondaryAudio = "alsa_output.pci-0000_08_00.1.hdmi-stereo-extra4";
     primaryOutput = {
       id = "DP-3";
       mode = "3440x1440@160.000hz";
