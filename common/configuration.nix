@@ -161,6 +161,8 @@
       inetutils
       usbutils # lsusb
       man-pages
+      hunspell
+      hunspellDicts.en_US
 
       virt-manager
       dconf # needed for saving settings in virt-manager
