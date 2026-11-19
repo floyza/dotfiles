@@ -9,7 +9,7 @@ NixOS + home-manager flake configuration for several machines (`corvette`, `crui
 - Apply config to a machine: `sudo nixos-rebuild --flake '.#<system>' switch`
 - Build/check without switching: `nixos-rebuild build --flake '.#<system>'` (or `nix flake check`)
 - Update inputs: `nix flake update` (commits are typically just `flake.lock: update`)
-- Format Nix: `nixfmt` (`nixfmt-rfc-style` is installed); not every file has been reformatted yet
+- Format Nix: `nixfmt` (installed on dreadnought); not every file has been reformatted yet
 
 Flakes only see git-tracked files, so a new file must be `git add`ed before a build will see it.
 

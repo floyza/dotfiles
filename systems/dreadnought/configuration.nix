@@ -19,7 +19,7 @@
 
   services.ollama = {
     enable = true;
-    acceleration = "rocm";
+    package = pkgs.ollama-rocm;
     port = 11434;
     rocmOverrideGfx = "10.3.0";
   };

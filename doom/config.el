@@ -18,7 +18,7 @@
 
 (setq auth-sources '())
 (auth-source-pass-enable)
-(setq auth-source-pass-filename "~/.local/share/password-store")
+(setq auth-source-pass-filename "~/.password-store")
 
 (after! mu4e
   (setq send-mail-function    'smtpmail-send-it

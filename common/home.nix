@@ -70,7 +70,7 @@ in
     clonehero
     libstrangle
     steam-run
-    (lutris.override { extraLibraries = pkgs: [ xorg.libXScrnSaver ]; })
+    (lutris.override { extraLibraries = pkgs: [ libxscrnsaver ]; })
     cataclysm-dda
     crawl
     angband
@@ -121,6 +121,7 @@ in
 
   programs.password-store = {
     enable = true;
+    settings = { };
   };
 
   programs.bat = {
@@ -209,10 +210,12 @@ in
       package = pkgs.gnome-themes-extra;
       name = "Adwaita";
     };
+    gtk4.theme = null;
   };
 
   programs.firefox = {
     enable = true;
+    configPath = "${config.xdg.configHome}/mozilla/firefox";
     profiles.main = {
       extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
         ublock-origin
@@ -263,7 +266,10 @@ in
     ignores = [ ".direnv/" ];
   };
 
-  programs.ssh.enable = true;
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+  };
 
   services.mpd = {
     enable = true;
@@ -319,7 +325,7 @@ in
   home.sessionVariables = {
     GTK_IM_MODULE = "xim"; # lets XCompose work
     EDITOR = "vim";
-    DEFAULT_BROWSER = "${pkgs.firefox}/bin/firefox";
+    DEFAULT_BROWSER = "${config.programs.firefox.finalPackage}/bin/firefox";
     # BUG Plugin paths are not automatically added, so we must add them
     DSSI_PATH = "$HOME/.dssi:$HOME/.nix-profile/lib/dssi:/run/current-system/sw/lib/dssi";
     LADSPA_PATH = "$HOME/.ladspa:$HOME/.nix-profile/lib/ladspa:/run/current-system/sw/lib/ladspa";

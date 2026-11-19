@@ -23,11 +23,11 @@ in
     ## rust
     rustup
     ## formatting
-    nodePackages.prettier
-    nixfmt-rfc-style
+    prettier
+    nixfmt
     html-tidy
     ## web
-    nodePackages.eslint
+    eslint
     nodejs
     # lua+fennel
     lua
@@ -76,7 +76,7 @@ in
     pandoc
     golly
     fuse
-    wineWowPackages.staging
+    wineWow64Packages.staging
     winetricks
     protontricks
     libreoffice

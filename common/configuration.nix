@@ -30,11 +30,11 @@
     })
   ];
 
-  programs.adb.enable = true;
-
   # The global useDHCP flag is deprecated, therefore explicitly set to false here.
   # Per-interface useDHCP will be mandatory in the future, so this generated config
   # replicates the default behaviour.
+  # point DNS at dnscrypt-proxy; resolvconf must be off so it doesn't manage this file
+  networking.resolvconf.enable = false;
   environment.etc."resolv.conf".text = ''
     nameserver 127.0.0.1
   '';
@@ -129,7 +129,6 @@
       "networkmanager"
       "scanner"
       "lp"
-      "adbusers"
       "docker"
       "wireshark"
       "dialout"
@@ -159,6 +158,7 @@
       efibootmgr
       unzip
       inetutils
+      android-tools
       usbutils # lsusb
       man-pages
       hunspell
@@ -254,5 +254,5 @@
   programs.nix-ld.enable = true;
 
   documentation.dev.enable = true;
-  documentation.man.generateCaches = true;
+  documentation.man.cache.enable = true;
 }
