@@ -167,7 +167,7 @@ in
         bold-text-in-bright = "palette-based";
         initial-window-size-chars = "80x25";
       };
-      colors = {
+      colors-dark = {
         # gruvbox
         background = "1d2021"; # 282828
         foreground = "ebdbb2";
