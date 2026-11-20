@@ -61,7 +61,6 @@ in
     obs-studio
     pcsx2
     runelite
-    pyfa
     prismlauncher
     mangohud
     dolphin-emu
