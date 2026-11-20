@@ -30,6 +30,12 @@
     );
     # so it runs before compinit
     initContent = lib.mkMerge [
+      # p10k instant prompt must come first in .zshrc
+      (lib.mkOrder 200 ''
+        if [[ -r "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh" ]]; then
+          source "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh"
+        fi
+      '')
       (lib.mkOrder 550 ''
         fpath=(~/bin/.zsh-completions $fpath)
       '')
@@ -77,9 +83,6 @@
         }
         add-zsh-hook -Uz chpwd chpwd-osc7-pwd
 
-        if [[ -r "$\{XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-$\{(%):-%n}.zsh" ]]; then
-                source "$\{XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-$\{(%):-%n}.zsh"
-        fi
         source ${./p10k.zsh}
       ''
     ];

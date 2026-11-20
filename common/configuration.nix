@@ -193,6 +193,7 @@
 
   programs.zsh.enable = true;
   programs.zsh.enableCompletion = true;
+  programs.zsh.enableGlobalCompInit = false; # home-manager runs compinit; a second run with a different fpath rebuilds .zcompdump every shell
   programs.bash.completion.enable = true;
   users.defaultUserShell = pkgs.zsh;
 
