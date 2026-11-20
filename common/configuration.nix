@@ -15,7 +15,6 @@
 
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.permittedInsecurePackages = [
-    "openssl-1.1.1w" # yuck! devil daggers uses this version of the library
     "mbedtls-2.28.10"
   ];
   nixpkgs.overlays = [
@@ -24,7 +23,6 @@
         extraPkgs = pkgs: [
           pkgs.libpng
           pkgs.libsecret
-          pkgs.openssl_1_1
         ];
       };
     })
