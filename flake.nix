@@ -65,6 +65,7 @@
               aseprite = self.callPackage ./packages/aseprite { };
               torzu = self.callPackage ./packages/torzu { };
               claude-code = unstable.claude-code;
+              pi-coding-agent = unstable.pi-coding-agent;
             })
           ];
         in

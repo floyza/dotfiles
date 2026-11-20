@@ -63,6 +63,7 @@ in
     ### programming
     android-studio
     claude-code
+    pi-coding-agent
     gdb
     ## formatting
     shellcheck
