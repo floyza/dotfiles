@@ -86,6 +86,7 @@ in
             fonts = { };
           }
         ];
+        defaultWorkspace = "workspace number 1";
         window.titlebar = false;
         floating.titlebar = false;
         keybindings =
