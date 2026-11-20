@@ -223,6 +223,7 @@ in
         greasemonkey
         redirector
         tree-style-tab
+        keepassxc-browser
       ];
       settings = {
         "trr.mode" = 5; # disable builtin dns-over-https
