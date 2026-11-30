@@ -92,6 +92,41 @@
 
   services.fail2ban.enable = true; # for ssh
 
+  services.syncthing = {
+    enable = true;
+    user = "gavin";
+    group = "users";
+    # config/db live in ~/.config/syncthing; synced folders live wherever they are
+    # declared below (i.e. under /home/gavin).
+    dataDir = "/home/gavin";
+    configDir = "/home/gavin/.config/syncthing";
+    openDefaultPorts = true; # tcp/udp 22000, udp 21027
+    guiAddress = "127.0.0.1:8384";
+
+    # Keep devices/folders added through the web UI until they are declared here.
+    # Once a device ID is added via the UI, move it into `settings.devices` (and
+    # list it in the folder's `devices`) so it survives a rebuild, then flip the
+    # override flags below back to `true` if you want Nix to be authoritative.
+    overrideDevices = false;
+    overrideFolders = false;
+
+    settings = {
+      # devices = {
+      #   laptop = {
+      #     id = "AAAAAAA-BBBBBBB-...";
+      #   };
+      # };
+
+      folders = {
+        "syncthing" = {
+          path = "/home/gavin/docs/syncthing";
+          label = "docs/syncthing";
+          devices = [ ]; # add device names here after declaring them above
+        };
+      };
+    };
+  };
+
   services.snapper.configs = {
     home = {
       SUBVOLUME = "/home/gavin";
