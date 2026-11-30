@@ -325,7 +325,6 @@ in
   };
 
   home.sessionVariables = {
-    GTK_IM_MODULE = "xim"; # lets XCompose work
     EDITOR = "vim";
     DEFAULT_BROWSER = "${config.programs.firefox.finalPackage}/bin/firefox";
     # BUG Plugin paths are not automatically added, so we must add them
