@@ -64,6 +64,7 @@ in
     android-studio
     claude-code
     pi-coding-agent
+    codex
     gdb
     ## formatting
     shellcheck

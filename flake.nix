@@ -66,6 +66,7 @@
               torzu = self.callPackage ./packages/torzu { };
               claude-code = unstable.claude-code;
               pi-coding-agent = unstable.pi-coding-agent;
+              codex = unstable.codex;
             })
           ];
         in
