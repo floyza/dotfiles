@@ -103,25 +103,30 @@
     openDefaultPorts = true; # tcp/udp 22000, udp 21027
     guiAddress = "127.0.0.1:8384";
 
-    # Keep devices/folders added through the web UI until they are declared here.
-    # Once a device ID is added via the UI, move it into `settings.devices` (and
-    # list it in the folder's `devices`) so it survives a rebuild, then flip the
-    # override flags below back to `true` if you want Nix to be authoritative.
-    overrideDevices = false;
-    overrideFolders = false;
+    # Nix is now the source of truth: devices/folders added through the web UI
+    # will be removed on the next rebuild unless they are declared here.
+    overrideDevices = true;
+    overrideFolders = true;
 
     settings = {
-      # devices = {
-      #   laptop = {
-      #     id = "AAAAAAA-BBBBBBB-...";
-      #   };
-      # };
+      devices = {
+        dreadnought = {
+          id = "2JSIDV7-7CS3DC4-XZU3PKV-SVVFD3I-OU4RK55-KIHBAWH-N5ATJNY-IWVTCQ6";
+        };
+        "personal-phone" = {
+          id = "GB7JVFT-NQAIAZK-MNC5ECO-WQAZCHG-6PL55JD-3TNZKQL-WRDOQXB-OYFTCQD";
+          name = "Personal Phone";
+        };
+      };
 
       folders = {
         "syncthing" = {
           path = "/home/gavin/docs/syncthing";
           label = "docs/syncthing";
-          devices = [ ]; # add device names here after declaring them above
+          devices = [
+            "dreadnought"
+            "personal-phone"
+          ];
         };
       };
     };
