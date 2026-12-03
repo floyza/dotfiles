@@ -58,7 +58,6 @@ in
     linux-wifi-hotspot
 
     xdg-utils
-    keepassxc
 
     ### programming
     android-studio
@@ -213,6 +212,23 @@ in
       name = "Adwaita";
     };
     gtk4.theme = null;
+  };
+
+  xdg.autostart.enable = true;
+
+  programs.keepassxc = {
+    enable = true;
+    autostart = true;
+    settings = {
+      GUI = {
+        MinimizeOnStartup = true;
+        ShowTrayIcon = true;
+      };
+      Browser = {
+        Enabled = true;
+        UpdateBinaryPath = false;
+      };
+    };
   };
 
   programs.firefox = {

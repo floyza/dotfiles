@@ -76,27 +76,9 @@ in
     ];
   };
 
-  # KeePassXC needs to be running for the browser extension to work, but it must
-  # never show a window. Started with the graphical session, hidden to the tray.
-  systemd.user.services.keepassxc = {
-    Unit = {
-      Description = "KeePassXC (background)";
-      PartOf = [ "graphical-session.target" ];
-      After = [ "graphical-session.target" ];
-      Requisite = [ "graphical-session.target" ];
-    };
-    Service = {
-      # sway spawns waybar, not systemd, so give the bar a moment to register the
-      # StatusNotifierWatcher before KeePassXC looks for a tray to hide into.
-      ExecStartPre = "${pkgs.coreutils}/bin/sleep 3";
-      ExecStart = "${pkgs.keepassxc}/bin/keepassxc --minimized";
-      Restart = "on-failure";
-    };
-    Install.WantedBy = [ "graphical-session.target" ];
-  };
-
   wayland.windowManager.sway = {
     enable = true;
+    systemd.xdgAutostart = true;
     wrapperFeatures.gtk = true;
     config =
       let
