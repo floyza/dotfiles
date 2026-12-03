@@ -34,17 +34,26 @@ in
           "wlr/taskbar"
         ];
         modules-center = [ "sway/window" ];
-        modules-right = [
-          "tray"
-          "cpu"
-          "memory"
-          "clock"
-          "pulseaudio"
-          "mpd"
-        ];
+        modules-right =
+          [
+            "tray"
+            "cpu"
+            "memory"
+          ]
+          ++ lib.optional (osConfig.networking.hostName == "mini-schooner") "battery"
+          ++ [
+            "clock"
+            "pulseaudio"
+            "mpd"
+          ];
         "tray" = {
           icon-size = 18;
           spacing = 8;
+        };
+        battery = {
+          format = "Battery {capacity}%";
+          format-charging = "Charging {capacity}%";
+          states.critical = 10;
         };
         clock = {
           format = "{:%A, %B %d, %Y - %R}";

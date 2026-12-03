@@ -77,8 +77,8 @@ window#waybar {
 }
 
 #battery {
-  background-color: #ffffff;
-  color: #000000;
+  background-color: #784747;
+  color: #fff4f0;
 }
 
 #battery.charging,

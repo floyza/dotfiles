@@ -15,6 +15,22 @@
 
   services.fstrim.enable = true;
 
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 8192;
+    }
+  ];
+
+  services.power-profiles-daemon.enable = true;
+  services.logind.settings.Login = {
+    HandleLidSwitch = "suspend";
+    HandleLidSwitchExternalPower = "suspend";
+    HandleLidSwitchDocked = "ignore";
+  };
+
+  security.pam.services.swaylock = { };
+
   my.customData = {
     primaryOutput = {
       id = "eDP-1";
