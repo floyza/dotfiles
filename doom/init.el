@@ -14,7 +14,7 @@
 ;;      Alternatively, press 'gd' (or 'C-c c d') on a module to browse its
 ;;      directory (for easy access to its source code).
 
-(setq! evil-respect-visual-line-mode t)
+(setq evil-respect-visual-line-mode t)
 
 (doom! :input
        ;;chinese
@@ -32,7 +32,7 @@
        :ui
        ;;deft                         ; notational velocity for Emacs
        doom                           ; what makes DOOM look the way it does
-       doom-dashboard                 ; a nifty splash screen for Emacs
+       dashboard                      ; a nifty splash screen for Emacs
        doom-quit                      ; DOOM quit-message prompts when you quit Emacs
        ;;(emoji +unicode)  ; 🙂
        hl-todo                        ; highlight TODO/FIXME/NOTE/DEPRECATED/HACK/REVIEW
