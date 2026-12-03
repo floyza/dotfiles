@@ -17,16 +17,6 @@ in
     slurp
   ];
 
-  services.swayidle = {
-    enable = false;
-    timeouts = [
-      {
-        timeout = 300;
-        command = "${pkgs.swaylock}/bin/swaylock -fF -c 1D2021";
-      }
-    ];
-  };
-
   programs.waybar = {
     enable = true;
     style = builtins.readFile ./waybar-style.css;
