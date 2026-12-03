@@ -13,6 +13,10 @@ NixOS + home-manager flake configuration for several machines (`corvette`, `crui
 
 Flakes only see git-tracked files, so a new file must be `git add`ed before a build will see it.
 
+## Git commits
+
+Group related changes into focused commits and split unrelated changes into separate commits. Write each commit message as a short, lowercase, one-line subject in the imperative mood. Use `<area>: <action>` when the change has a clear scope, as in `keepassxc: use xdg autostart` or `mini-schooner: enable os-prober`. A plain subject like `add codex` also fits the repo's style.
+
 ## Architecture
 
 - `flake.nix` creates one `nixosConfiguration` for **each directory in `systems/`** (via `builtins.readDir`). Adding a machine means adding `systems/<name>/{configuration,hardware-configuration,home}.nix`; you don't need to edit the flake.
