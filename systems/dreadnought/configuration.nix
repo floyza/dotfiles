@@ -113,6 +113,9 @@
         dreadnought = {
           id = "2JSIDV7-7CS3DC4-XZU3PKV-SVVFD3I-OU4RK55-KIHBAWH-N5ATJNY-IWVTCQ6";
         };
+        mini-schooner = {
+          id = "TCZERUJ-CIVARVW-HXS25EG-54QDGRA-K4NBW6F-KXEFVGN-BKAD7EL-JQKWCAD";
+        };
         "personal-phone" = {
           id = "GB7JVFT-NQAIAZK-MNC5ECO-WQAZCHG-6PL55JD-3TNZKQL-WRDOQXB-OYFTCQD";
           name = "Personal Phone";
@@ -127,6 +130,11 @@
             "dreadnought"
             "personal-phone"
           ];
+        };
+        keepassxc = {
+          path = "/home/gavin/docs/keepassxc";
+          label = "KeePassXC";
+          devices = [ "mini-schooner" ];
         };
       };
     };

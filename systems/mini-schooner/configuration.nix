@@ -16,6 +16,28 @@
 
   services.fstrim.enable = true;
 
+  services.syncthing = {
+    enable = true;
+    user = "gavin";
+    group = "users";
+    dataDir = "/home/gavin";
+    configDir = "/home/gavin/.config/syncthing";
+    openDefaultPorts = true;
+    guiAddress = "127.0.0.1:8384";
+    overrideDevices = true;
+    overrideFolders = true;
+
+    settings = {
+      devices.dreadnought.id = "2JSIDV7-7CS3DC4-XZU3PKV-SVVFD3I-OU4RK55-KIHBAWH-N5ATJNY-IWVTCQ6";
+
+      folders.keepassxc = {
+        path = "/home/gavin/docs/keepassxc";
+        label = "KeePassXC";
+        devices = [ "dreadnought" ];
+      };
+    };
+  };
+
   swapDevices = [
     {
       device = "/var/lib/swapfile";
