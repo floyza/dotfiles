@@ -19,16 +19,17 @@
   swapDevices = [
     {
       device = "/var/lib/swapfile";
-      size = 8192;
+      size = 16384;
     }
   ];
 
   services.power-profiles-daemon.enable = true;
   services.logind.settings.Login = {
-    HandleLidSwitch = "suspend";
+    HandleLidSwitch = "suspend-then-hibernate";
     HandleLidSwitchExternalPower = "suspend";
     HandleLidSwitchDocked = "ignore";
   };
+  systemd.sleep.settings.Sleep.HibernateDelaySec = "1h";
 
   security.pam.services.swaylock = { };
 
