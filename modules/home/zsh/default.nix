@@ -53,7 +53,7 @@
                 dot -Tpng $*
         }
         nr () {
-                nix run "nixpkgs#$1"
+                nix run "nixpkgs#$1" "''${@:2}"
         }
         nsh () {
                 nix shell --impure --expr "with (import <nixpkgs> {}); $*"
