@@ -41,6 +41,7 @@ in
           --add-flags ${lib.getExe qjackctl}
       '';
     })
+    libreoffice
     ntfs3g
     file
     ffmpeg

@@ -78,7 +78,6 @@ in
     wineWow64Packages.staging
     winetricks
     protontricks
-    libreoffice
     whipper
     anki
 
