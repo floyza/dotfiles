@@ -28,6 +28,8 @@ in
     settings = [
       {
         position = "top";
+        # Match the height of a taskbar button when the taskbar is empty.
+        height = 28;
         modules-left = [
           "sway/workspaces"
           "sway/mode"
