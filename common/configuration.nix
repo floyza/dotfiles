@@ -105,7 +105,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
   };
 
   security.pam.loginLimits = [
@@ -167,6 +166,7 @@
       libguestfs # needed for virt-sparsify
 
       virtiofsd
+      config.services.pipewire.package.jack # pw-jack
     ]
   );
 
@@ -203,7 +203,7 @@
   programs.gnupg.agent = {
     enable = true;
     enableSSHSupport = true;
-    pinentryPackage = pkgs.pinentry-gtk2;
+    pinentryPackage = pkgs.pinentry-gnome3;
   };
 
   # List services that you want to enable:

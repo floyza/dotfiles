@@ -30,7 +30,17 @@ in
 
     atool
     samba # smbclient
-    qjackctl
+    (symlinkJoin {
+      name = "qjackctl-pipewire";
+      paths = [ qjackctl ];
+      inherit (qjackctl) meta;
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = ''
+        unlink "$out/bin/qjackctl"
+        makeWrapper ${lib.getExe' osConfig.services.pipewire.package.jack "pw-jack"} "$out/bin/qjackctl" \
+          --add-flags ${lib.getExe qjackctl}
+      '';
+    })
     ntfs3g
     file
     ffmpeg
@@ -92,16 +102,10 @@ in
     gnutls
     ## optional doom
     zstd
-    (aspellWithDicts (
-      dicts: with dicts; [
-        en
-        en-computers
-        en-science
-      ]
-    ))
+    (aspellWithDicts (dicts: [ dicts.en ]))
     ## org-mode
     sqlite
-    texlive.combined.scheme-full
+    texliveFull
     texlab
     (python3.withPackages (
       ps: with ps; [
