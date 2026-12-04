@@ -102,6 +102,12 @@ evil-move-beyond-eol."
     (if (not evil-move-beyond-eol)
         (evil-move-cursor-back t))))
 
+(after! evil-snipe
+  ;; The obsolete evil-snipe-mode-map alias registers the local map on the
+  ;; global mode too, bypassing evil-snipe-disabled-modes in Magit.
+  (setq minor-mode-map-alist
+        (assq-delete-all 'evil-snipe-mode minor-mode-map-alist)))
+
 (after! view
   (map! :map view-mode-map :n "0" nil))
 
