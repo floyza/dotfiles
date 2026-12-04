@@ -82,6 +82,7 @@ in
     ## fonts
     emacs-all-the-icons-fonts
     jetbrains-mono
+    nerd-fonts.symbols-only
     ### doom dependencies
     gcc # need for emacsql-sqlite
     gnumake
