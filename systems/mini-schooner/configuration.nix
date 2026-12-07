@@ -47,6 +47,8 @@
 
   services.power-profiles-daemon.enable = true;
   services.logind.settings.Login = {
+    # Sway shows a confirmation prompt for the power button.
+    HandlePowerKey = "ignore";
     HandleLidSwitch = "suspend-then-hibernate";
     HandleLidSwitchExternalPower = "suspend";
     HandleLidSwitchDocked = "ignore";

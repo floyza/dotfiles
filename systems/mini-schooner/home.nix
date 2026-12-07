@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   home.stateVersion = "26.05";
@@ -6,6 +6,12 @@
   wayland.windowManager.sway.config.input."type:touchpad" = {
     natural_scroll = "enabled";
     tap = "enabled";
+  };
+
+  wayland.windowManager.sway.config.keybindings = lib.mkOptionDefault {
+    "--no-repeat XF86PowerOff" = ''
+      exec ${pkgs.sway}/bin/swaynag -t warning -m 'Shut down mini-schooner?' -s Cancel -Z 'Shut down' '${pkgs.systemd}/bin/systemctl poweroff'
+    '';
   };
 
   services.swayidle = {
