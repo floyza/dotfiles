@@ -122,20 +122,13 @@
         };
       };
 
-      folders = {
-        "syncthing" = {
-          path = "/home/gavin/docs/syncthing";
-          label = "docs/syncthing";
-          devices = [
-            "dreadnought"
-            "personal-phone"
-          ];
-        };
-        keepassxc = {
-          path = "/home/gavin/docs/keepassxc";
-          label = "KeePassXC";
-          devices = [ "mini-schooner" ];
-        };
+      folders.syncthing = {
+        path = "/home/gavin/docs/syncthing";
+        label = "Shared";
+        devices = [
+          "mini-schooner"
+          "personal-phone"
+        ];
       };
     };
   };

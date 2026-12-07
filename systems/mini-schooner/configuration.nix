@@ -30,9 +30,9 @@
     settings = {
       devices.dreadnought.id = "2JSIDV7-7CS3DC4-XZU3PKV-SVVFD3I-OU4RK55-KIHBAWH-N5ATJNY-IWVTCQ6";
 
-      folders.keepassxc = {
-        path = "/home/gavin/docs/keepassxc";
-        label = "KeePassXC";
+      folders.syncthing = {
+        path = "/home/gavin/docs/shared";
+        label = "Shared";
         devices = [ "dreadnought" ];
       };
     };
