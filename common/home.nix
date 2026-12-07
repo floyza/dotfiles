@@ -377,6 +377,10 @@ in
     '';
   };
   xdg.configFile = {
+    "fcitx5/conf/clipboard.conf".text = ''
+      [TriggerKey]
+      0=Control+Super+semicolon
+    '';
     "fcitx5/profile".text = ''
       [Groups/0]
       Name=Default
