@@ -397,6 +397,13 @@ if no argument passed. you may need to revise inserted s-expression."
 (after! elfeed
   (add-hook 'elfeed-search-mode-hook #'elfeed-update))
 
+(defun g/skip-large-pdf-warning (orig-fn size op-type filename &optional offer-raw)
+  (unless (and (equal op-type "open")
+               (string-suffix-p ".pdf" filename t))
+    (funcall orig-fn size op-type filename offer-raw)))
+
+(advice-add #'abort-if-file-too-large :around #'g/skip-large-pdf-warning)
+
 (after! pdf-tools
   (defun pdf-grep (search)
     (interactive "sSearch pdf: ")
