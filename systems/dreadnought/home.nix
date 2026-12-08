@@ -53,8 +53,6 @@ in
     # rust-analyzer
     ## java
     openjdk17
-    ## resources
-    # aseprite
     ### games
     rusty-path-of-building
     # retroarch-full

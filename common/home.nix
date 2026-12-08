@@ -51,6 +51,7 @@ in
     graphviz
     nmap
     imagemagick
+    aseprite
     yt-dlp
     mpv
     wl-mirror

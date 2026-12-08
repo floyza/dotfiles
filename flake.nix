@@ -63,7 +63,6 @@
                   wrapProgram $out/bin/rakudo --set LD_LIBRARY_PATH ${self.readline70}/lib
                 '';
               };
-              aseprite = self.callPackage ./packages/aseprite { };
               torzu = self.callPackage ./packages/torzu { };
               claude-code = unstable.claude-code;
               pi-coding-agent = unstable.pi-coding-agent;
