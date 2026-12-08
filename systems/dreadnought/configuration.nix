@@ -39,9 +39,7 @@
   };
 
   virtualisation.libvirtd.enable = true;
-  virtualisation.docker.enable = true;
-  virtualisation.docker.package = pkgs.docker_29; # why is my docker version weird?
-  virtualisation.docker.storageDriver = "btrfs"; # NOTE: system specific?
+  virtualisation.docker.storageDriver = "btrfs";
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
   hardware.sane.enable = true;

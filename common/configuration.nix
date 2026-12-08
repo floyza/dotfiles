@@ -116,6 +116,11 @@
     }
   ];
 
+  virtualisation.docker = {
+    enable = true;
+    package = pkgs.docker_29;
+  };
+
   users.users.gavin = {
     isNormalUser = true;
     extraGroups = [
