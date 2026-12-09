@@ -371,7 +371,8 @@ if no argument passed. you may need to revise inserted s-expression."
 
 (after! flycheck
   (setq-default flycheck-disabled-checkers '(emacs-lisp-checkdoc haskell-stack-ghc))
-  (setq flycheck-global-modes '(not nix-mode)))
+  (setq flycheck-global-modes '(not nix-mode))
+  (keymap-set flycheck-mode-map "C-k" #'flycheck-explain-error-at-point))
 
 (setq kill-buffer-query-functions
       (remq 'process-kill-buffer-query-function
