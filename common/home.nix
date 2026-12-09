@@ -112,6 +112,7 @@ in
     texlab
     (python3.withPackages (
       ps: with ps; [
+        black
         jupyter
         sh
         pandas
