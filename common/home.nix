@@ -105,6 +105,7 @@ in
     ## optional doom
     zstd
     (aspellWithDicts (dicts: [ dicts.en ]))
+    pyright
     ## org-mode
     sqlite
     texliveFull
@@ -113,7 +114,6 @@ in
       ps: with ps; [
         jupyter
         sh
-        python-lsp-server
         pandas
         openai
       ]
