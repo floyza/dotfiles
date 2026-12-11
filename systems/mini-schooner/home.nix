@@ -3,6 +3,8 @@
 {
   home.stateVersion = "26.05";
 
+  programs.keepassxc.settings.Security.QuickUnlock = false;
+
   wayland.windowManager.sway.config.input."type:touchpad" = {
     natural_scroll = "enabled";
     tap = "enabled";
