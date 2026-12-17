@@ -369,6 +369,11 @@ in
   ];
 
   home.file = {
+    ".codex/AGENTS.md".text = ''
+      ## Chat math rendering
+
+      * In chat response, display math blocks `\[...\]` or `$$...$$` must be surrounded by blank lines for Markdown rendering compatibility.
+    '';
     ".sbclrc".text = ''
       (require 'asdf)
       (push '*default-pathname-defaults* asdf:*central-registry*)
