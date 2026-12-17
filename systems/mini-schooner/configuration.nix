@@ -58,6 +58,7 @@
   security.pam.services.swaylock = { };
 
   my.customData = {
+    wirelessInterface = "wlp3s0";
     primaryOutput = {
       id = "eDP-1";
       mode = "1920x1080";

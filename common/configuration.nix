@@ -5,6 +5,9 @@
   ...
 }:
 
+let
+  wirelessInterface = config.my.customData.wirelessInterface;
+in
 {
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.kernel.sysctl = {
@@ -59,6 +62,22 @@
     ];
     firewall.enable = true;
     firewall.allowPing = true;
+
+    firewall.extraInputRules = lib.mkIf (wirelessInterface != null && config.networking.nftables.enable) ''
+      # NetworkManager's shared Wi-Fi connection serves DHCP and DNS here.
+      iifname ${builtins.toJSON wirelessInterface} ip saddr { 0.0.0.0, 10.42.0.0/24 } ip daddr { 255.255.255.255, 10.42.0.1 } udp sport 68 udp dport 67 accept
+      iifname ${builtins.toJSON wirelessInterface} ip saddr 10.42.0.0/24 ip daddr 10.42.0.1 meta l4proto { tcp, udp } th dport 53 accept
+    '';
+    firewall.extraCommands = lib.mkIf (wirelessInterface != null && !config.networking.nftables.enable) (
+      let
+        interface = lib.escapeShellArg wirelessInterface;
+      in
+      ''
+        iptables -w -A nixos-fw -i ${interface} -s 0.0.0.0,10.42.0.0/24 -d 255.255.255.255,10.42.0.1 -p udp --sport 68 --dport 67 -j nixos-fw-accept
+        iptables -w -A nixos-fw -i ${interface} -s 10.42.0.0/24 -d 10.42.0.1 -p udp --dport 53 -j nixos-fw-accept
+        iptables -w -A nixos-fw -i ${interface} -s 10.42.0.0/24 -d 10.42.0.1 -p tcp --dport 53 -j nixos-fw-accept
+      ''
+    );
 
     nftables.enable = true;
 

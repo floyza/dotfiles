@@ -34,5 +34,11 @@ with lib; {
       type = lib.types.str;
       description = "Location of music directory.";
     };
+
+    wirelessInterface = mkOption {
+      default = null;
+      type = lib.types.nullOr lib.types.str;
+      description = "Name of the wireless interface used for NetworkManager hotspots.";
+    };
   };
 }

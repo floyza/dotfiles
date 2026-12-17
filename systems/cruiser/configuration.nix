@@ -7,6 +7,7 @@
 
 {
   my.customData = {
+    wirelessInterface = "wlp2s0";
     primaryAudio = "alsa_output.pci-0000_00_1b.0.analog-stereo";
     secondaryAudio = "alsa_output.pci-0000_00_1b.0.analog-stereo";
     primaryOutput = {
